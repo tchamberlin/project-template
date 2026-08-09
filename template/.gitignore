@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ty_cache/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Node/Svelte
+viewer/node_modules/
+viewer/dist/
+viewer/.svelte-kit/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

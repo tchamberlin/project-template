@@ -1,0 +1,60 @@
+[tools]
+python = "[[ python_version ]]"
+uv = "[[ uv_version ]]"
+[% if project_type == "python-svelte-app" %]node = "[[ node_version ]]"
+pnpm = "[[ pnpm_version ]]"
+[% endif %]
+
+[env]
+UV_PROJECT_ENVIRONMENT = ".venv"
+
+[tasks.bootstrap]
+description = "Install locked dependencies and Git hooks"
+run = """
+git rev-parse --git-dir >/dev/null 2>&1 || git init
+uv sync
+uvx 'prek==[[ prek_version ]]' install
+[% if project_type == "python-svelte-app" %]pnpm --dir viewer install
+[% endif %]"""
+
+[tasks.format]
+description = "Format source files"
+run = """
+uv run ruff format .
+uv run ruff check --fix .
+[% if project_type == "python-svelte-app" %]pnpm --dir viewer run format
+[% endif %]"""
+
+[tasks.lint]
+description = "Run linters"
+run = """
+uv run ruff check .
+uv run ruff format --check .
+[% if project_type == "python-svelte-app" %]pnpm --dir viewer run lint
+pnpm --dir viewer run format:check
+[% endif %]"""
+
+[tasks.typecheck]
+description = "Run static type checks"
+run = """
+uv run ty check
+[% if project_type == "python-svelte-app" %]pnpm --dir viewer run check
+[% endif %]"""
+
+[tasks.test]
+description = "Run unit tests"
+run = """
+uv run pytest
+[% if project_type == "python-svelte-app" %]pnpm --dir viewer run test
+[% endif %]"""
+
+[tasks.check]
+description = "Run the same quality gate used by CI"
+run = "uvx 'prek==[[ prek_version ]]' run --all-files"
+
+[tasks.build]
+description = "Build distributable artifacts"
+run = """
+uv build
+[% if project_type == "python-svelte-app" %]pnpm --dir viewer run build
+[% endif %]"""

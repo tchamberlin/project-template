@@ -1,0 +1,12 @@
+<script lang="ts">
+  import { greeting } from './lib/greeting';
+</script>
+
+<svelte:head>
+  <title>[[ project_name ]]</title>
+</svelte:head>
+
+<main>
+  <h1>{greeting('[[ project_name ]]')}</h1>
+  <p>Python + Svelte, ready to build.</p>
+</main>

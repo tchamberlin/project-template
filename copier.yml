@@ -1,0 +1,91 @@
+_min_copier_version: "9.17.0"
+_subdirectory: template
+_answers_file: .copier-answers.yml
+_envops:
+  block_start_string: "[%"
+  block_end_string: "%]"
+  variable_start_string: "[["
+  variable_end_string: "]]"
+_exclude:
+  - "[% if project_type != 'python-svelte-app' %]viewer[% else %]__never__[% endif %]"
+  - "[% if project_type == 'python-library' %]src/**/cli.py[% else %]__never__[% endif %]"
+_message_after_copy: |
+  Project created. Next:
+
+    cd [[ project_slug ]]
+    mise run bootstrap
+    mise run check
+
+project_name:
+  type: str
+  help: Human-readable project name.
+  default: My Project
+
+project_slug:
+  type: str
+  help: Repository and Python distribution name (lowercase kebab-case).
+  default: "[[ project_name | lower | replace(' ', '-') | replace('_', '-') ]]"
+
+package_name:
+  type: str
+  default: "[[ project_slug | replace('-', '_') ]]"
+  when: false
+
+description:
+  type: str
+  default: "[[ project_name ]]"
+
+project_type:
+  type: str
+  help: Choose the smallest profile that fits the repository.
+  choices:
+    Python application: python-app
+    Python library: python-library
+    Python application with Svelte viewer: python-svelte-app
+  default: python-app
+
+author_name:
+  type: str
+  default: Thomas Chamberlin
+
+author_email:
+  type: str
+  default: tchamber@nrao.edu
+
+license:
+  type: str
+  choices:
+    GNU GPL v3 or later: GPL-3.0-or-later
+    MIT: MIT
+  default: GPL-3.0-or-later
+
+copyright_year:
+  type: int
+  default: 2026
+  when: false
+
+python_version:
+  type: str
+  choices:
+    - "3.12"
+    - "3.13"
+    - "3.14"
+  default: "3.12"
+
+uv_version:
+  type: str
+  default: "0.12.0"
+
+prek_version:
+  type: str
+  default: "0.4.12"
+
+node_version:
+  type: str
+  default: "24"
+  when: "[[ project_type == 'python-svelte-app' ]]"
+
+pnpm_version:
+  type: str
+  default: "11.10.0"
+  when: "[[ project_type == 'python-svelte-app' ]]"

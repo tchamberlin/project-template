@@ -1,0 +1,41 @@
+# [[ project_name ]]
+
+[[ description ]]
+
+## Development
+
+Install [mise](https://mise.jdx.dev/), then bootstrap the locked development environments and Git hooks:
+
+```bash
+mise install
+mise run bootstrap
+```
+
+Run the complete local quality gate:
+
+```bash
+mise run check
+```
+
+Individual commands:
+
+```bash
+mise run format
+mise run lint
+mise run typecheck
+mise run test
+[% if project_type == "python-svelte-app" %]mise run build
+[% endif %]```
+
+Dependency and template updates are proposed by Renovate. To check the project template manually:
+
+```bash
+uvx copier check-update
+uvx copier update --defaults
+```
+
+Do not edit `.copier-answers.yml` manually.
+
+## License
+
+`[[ license ]]`

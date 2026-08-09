@@ -1,0 +1,27 @@
+minimum_prek_version = "[[ prek_version ]]"
+
+[[ '[[' ]]repos[[ ']]' ]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "check-yaml" },
+  { id = "check-toml" },
+  { id = "check-json" },
+  { id = "check-added-large-files", args = ["--maxkb=1024"] },
+  { id = "detect-private-key" },
+  { id = "mixed-line-ending", args = ["--fix=lf"] },
+  { id = "check-merge-conflict" },
+]
+
+[[ '[[' ]]repos[[ ']]' ]]
+repo = "local"
+hooks = [
+  { id = "ruff-format", name = "ruff format", entry = "uv run ruff format", language = "system", types = ["python"] },
+  { id = "ruff-check", name = "ruff check", entry = "uv run ruff check --fix --exit-non-zero-on-fix", language = "system", types = ["python"] },
+  { id = "ty", name = "ty", entry = "uv run ty check", language = "system", files = "\\.pyi?$", pass_filenames = false },
+  { id = "pytest", name = "pytest", entry = "uv run pytest -q", language = "system", files = "^(src|tests)/.*\\.py$", pass_filenames = false },
+[% if project_type == "python-svelte-app" %]  { id = "viewer-oxlint", name = "oxlint (viewer)", entry = "pnpm --dir viewer run --silent lint", language = "system", files = "^viewer/.*\\.(ts|svelte|mjs|cjs|js)$", pass_filenames = false },
+  { id = "viewer-oxfmt", name = "oxfmt (viewer)", entry = "pnpm --dir viewer run --silent format", language = "system", files = "^viewer/.*\\.(ts|svelte|mjs|cjs|js)$", pass_filenames = false },
+  { id = "viewer-svelte-check", name = "svelte-check (viewer)", entry = "pnpm --dir viewer run --silent check", language = "system", files = "^viewer/.*\\.(ts|svelte)$", pass_filenames = false },
+[% endif %]]
