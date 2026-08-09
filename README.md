@@ -6,7 +6,7 @@ An opinionated, lifecycle-managed [Copier](https://copier.readthedocs.io/) templ
 - Python libraries
 - Python applications with a Svelte 5 viewer
 
-The generated repositories use uv, Hatch, Ruff, ty, pytest, Prek, mise, GitHub Actions, and Renovate. Toolchain versions are pinned instead of using moving `latest` aliases.
+The generated repositories use uv, Hatch, Ruff, ty, pytest, Prek, mise, and GitHub Actions. Toolchain versions are pinned instead of using moving `latest` aliases.
 
 ## Create a project
 
@@ -35,8 +35,6 @@ uvx copier update --defaults
 ```
 
 Copier applies the template delta while preserving project-local evolution. Review update conflicts exactly as you would review merge conflicts. Do not edit `.copier-answers.yml` manually.
-
-Renovate understands Copier answer files and can propose template-version updates after the template is published and tagged.
 
 ## Develop the template
 

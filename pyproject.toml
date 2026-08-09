@@ -1,6 +1,6 @@
 [project]
 name = "tchamber-project-template"
-version = "0.1.1"
+version = "0.2.0"
 description = "A lifecycle-managed Copier template for Python and Python/Svelte repositories."
 readme = "README.md"
 license = "GPL-3.0-or-later"

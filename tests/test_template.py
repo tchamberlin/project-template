@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import re
 import shutil
 import subprocess
@@ -50,14 +49,12 @@ def test_profile_renders_valid_configuration(tmp_path: Path, project_type: str) 
     prek = tomllib.loads((project / "prek.toml").read_text())
     mise = tomllib.loads((project / "mise.toml").read_text())
     workflow = yaml.safe_load((project / ".github/workflows/ci.yml").read_text())
-    renovate = json.loads((project / "renovate.json").read_text())
 
     assert pyproject["project"]["name"] == "example-project"
     assert pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/example_project"]
     assert prek["repos"]
     assert mise["tools"]["python"] == "3.12"
     assert workflow["jobs"]["quality"]
-    assert renovate["extends"] == ["config:recommended"]
     assert (project / "src/example_project/__init__.py").is_file()
     assert (project / "tests/test_package.py").is_file()
 
