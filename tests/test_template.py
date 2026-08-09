@@ -15,6 +15,13 @@ TEMPLATE_ROOT = Path(__file__).parents[1]
 PROFILES = ("python-app", "python-library", "python-svelte-app")
 
 
+def test_template_owner_defaults() -> None:
+    config = yaml.safe_load((TEMPLATE_ROOT / "copier.yml").read_text())
+
+    assert config["author_name"]["default"] == "Thomas Chamberlin"
+    assert config["author_email"]["default"] == "hello@thomaschamberlin.com"
+
+
 def render(tmp_path: Path, project_type: str) -> Path:
     destination = tmp_path / project_type
     run_copy(

@@ -50,7 +50,7 @@ author_name:
 
 author_email:
   type: str
-  default: tchamber@nrao.edu
+  default: hello@thomaschamberlin.com
 
 license:
   type: str
